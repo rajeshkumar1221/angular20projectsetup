@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment.development';
-import { Constant } from '../constants/constant';
+import { Constant } from '../constants/Constant';
 
 @Injectable({
   providedIn: 'root'
