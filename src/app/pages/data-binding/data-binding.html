@@ -1,0 +1,42 @@
+<table border="1" cellpadding="10" cellspacing="0">
+  <tr>
+    <td>Course Name</td>
+    <td>{{ courseName }}</td>
+  </tr>
+  <tr>
+    <td>Product Price</td>
+    <td>{{ productPrice  }}</td>
+  </tr>
+  <tr>
+    <td>
+        <input type="text" value="{{ courseName }}" placeholder="Enter Course Name"/>
+    </td>
+    <td>
+        <input type="text" value="{{ productPrice }}" placeholder="Enter Product Price" [maxLength]="maxLengthCharacter" [minLength]="minLengthCharacter">
+    </td>
+  </tr>
+  <tr>
+    <td>
+        <button (click)="showWelcomeMessage()" type="button">Show Welcome Message</button>
+        <button (click)="changeCourseName()" type="button">Clear Welcome Message</button>
+    </td>
+    <td>
+        <select (change)="onCityChange()" title="Select City">
+            <option>Select City</option>
+            <option>Pune</option>
+            <option>Bangalore</option>
+            <option>Mumbai</option>
+            <option>Delhi</option>
+        </select>
+    </td>
+  </tr>
+  <tr>
+    <td>
+        <input type="text" [(ngModel)]="courseName" placeholder="Enter Course Name"/>
+    </td>
+    <td>
+        <input type="text" [(ngModel)]="productPrice" placeholder="Enter Product Price">
+    </td>
+  </tr>
+
+</table>
