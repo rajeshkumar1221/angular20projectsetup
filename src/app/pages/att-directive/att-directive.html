@@ -1,0 +1,23 @@
+<div class="row">
+    <div class="col-3">
+        <div class="p-3" [ngClass]="divClassName()">
+            <h2>Attribute Directive - {{divClassName()}}</h2>            
+            
+        </div>
+    </div>
+    <div class="col-3">
+        <div class="p-3" [ngStyle]="{'background-color': div2Green == true ? 'green' : 'red'}">
+            Div 2
+
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-3">
+        <button class="btn btn-success" (click)="setbgClass('bg-success')">Green</button>
+
+        <button class="btn btn-danger" (click)="setbgClass('bg-danger')">Red</button>
+    </div>
+    <div class="col-3">
+        <button class="btn btn-primary" (click)="toggleBgColor()">Toggle Div 2 Color</button>
+</div>
