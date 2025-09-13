@@ -1,3 +1,19 @@
 import { Routes } from '@angular/router';
+import { Admin } from './pages/admin/admin';
+import { ControlFlow } from './pages/control-flow/control-flow';
+import { DataBinding } from './pages/data-binding/data-binding';
+import { SignalEx } from './pages/signal/signal-ex/signal-ex';
 
-export const routes: Routes = [];
+export const routes: Routes = [{
+    path: 'admin',
+    component: Admin
+}, {
+    path: 'control-flow',
+    component: ControlFlow
+}, {
+    path: 'data-binding',
+    component: DataBinding
+}, {
+    path: 'signal',
+    component: SignalEx
+}];
