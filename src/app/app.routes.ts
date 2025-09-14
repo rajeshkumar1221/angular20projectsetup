@@ -4,6 +4,7 @@ import { ControlFlow } from './pages/control-flow/control-flow';
 import { DataBinding } from './pages/data-binding/data-binding';
 import { SignalEx } from './pages/signal/signal-ex/signal-ex';
 import { AttDirective } from './pages/att-directive/att-directive';
+import { GetApi } from './pages/get-api/get-api';
 
 export const routes: Routes = [{
     path: 'admin',
@@ -21,4 +22,8 @@ export const routes: Routes = [{
 {
     path:'attDirective',
     component:AttDirective
+},
+{
+    path:'getApi',
+    component:GetApi
 }]
