@@ -5,6 +5,7 @@ import { DataBinding } from './pages/data-binding/data-binding';
 import { SignalEx } from './pages/signal/signal-ex/signal-ex';
 import { AttDirective } from './pages/att-directive/att-directive';
 import { GetApi } from './pages/get-api/get-api';
+import { User } from './pages/user/user';
 
 export const routes: Routes = [{
     path: 'admin',
@@ -26,4 +27,8 @@ export const routes: Routes = [{
 {
     path:'getApi',
     component:GetApi
+},
+{
+    path:'user',
+    component:User
 }]

@@ -1,3 +1,73 @@
-<p>user works!</p>
-<p>User works:</p>
-<input type="text" placeholder="Enter user name" />
+<div class="row">
+    <div class="col-7">
+        <div class="card">
+            <div class="card-header bg-success">
+                    User List
+            </div>
+            <div class="card-body">
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th>User Id</th>
+                                <th>Email Id</th>
+                                <th>Password</th>
+                                <th>Full Name</th>
+                                <th>Mobile No</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for(item1 of usersList;track $index) {
+                                <tr>
+                                    <td>{{item1.userId}}</td>
+                                    <td>{{item1.emailId}}</td>
+                                    <td>{{item1.password}}</td>
+                                    <td>{{item1.fullName}}</td>
+                                    <td>{{item1.mobileNo}}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" (click)="editUser(item1)">Edit</button>
+                                        <button class="btn btn-sm btn-danger" (click)="deleteUser(item1.userId)">Delete</button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-5">
+        <div class="card">
+            <div class="card-header bg-success">
+                    New User
+            </div>
+            <div class="card-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <label for="emailId">Email Id</label>
+                            <input type="text" class="form-control" id="emailId" [(ngModel)]="userObj.emailId">
+                        </div>
+                        <div class="col-6">
+                            <label for="password">Password</label>
+                            <input type="text" class="form-control" id="password" [(ngModel)]="userObj.password">
+                        </div>
+                        <div class="col-6">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" class="form-control" id="fullName" [(ngModel)]="userObj.fullName">
+                        </div>
+                        <div class="col-6">
+                            <label for="mobileNo">Mobile No</label>
+                            <input type="text" class="form-control" id="mobileNo" [(ngModel)]="userObj.mobileNo"> 
+                        </div>
+                    </div>
+                    <div class="row pt-3">
+                        <div class="col-6 text-center">
+                            <button class="btn btn-secondary">Reset</button>
+                        </div>
+                        <div class="col-6 text-center">
+                            <button class="btn btn-success" (click)="addSaveUser()">Save</button>
+                        </div>
+
+                    </div>
+            </div>
+        </div>
+</div>
