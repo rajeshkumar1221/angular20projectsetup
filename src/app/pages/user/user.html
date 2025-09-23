@@ -41,33 +41,52 @@
                     New User
             </div>
             <div class="card-body">
+                <form #formValue="ngForm">
                     <div class="row">
                         <div class="col-6">
                             <label for="emailId">Email Id</label>
-                            <input type="text" class="form-control" id="emailId" [(ngModel)]="userObj.emailId">
+                            <input type="text" required #emailId="ngModel" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" class="form-control" id="emailId" name="emailId" [(ngModel)]="userObj.emailId">
+                            <div class="text-danger">
+                                @if (emailId.touched) {
+                                    <span>Email Id is required</span>
+                                }
+                                @if(emailId.errors?.['pattern']) {
+                                    <span>Invalid Email Id</span>
+                                }
+                            </div>
                         </div>
                         <div class="col-6">
                             <label for="password">Password</label>
-                            <input type="text" class="form-control" id="password" [(ngModel)]="userObj.password">
+                            <input type="text" required="required" minlength=8 #password="ngModel" class="form-control" id="password" name="password" [(ngModel)]="userObj.password" [(ngModel)]="userObj.password">
+                            <div class="text-danger">
+                                @if(password.errors?.['required']) {
+                                    <span>Password is required</span>
+                                }
+                                @if(password.errors?.['minlength']) {
+                                    <span>Password should be minimum 8 characters</span>
+                                }
+                            </div>
                         </div>
                         <div class="col-6">
                             <label for="fullName">Full Name</label>
-                            <input type="text" class="form-control" id="fullName" [(ngModel)]="userObj.fullName">
+                            <input type="text" class="form-control" id="fullName" name="fullName" [(ngModel)]="userObj.fullName">
                         </div>
                         <div class="col-6">
                             <label for="mobileNo">Mobile No</label>
-                            <input type="text" class="form-control" id="mobileNo" [(ngModel)]="userObj.mobileNo"> 
+                            <input type="text" class="form-control" id="mobileNo" name="mobileNo" [(ngModel)]="userObj.mobileNo"> 
                         </div>
                     </div>
                     <div class="row pt-3">
                         <div class="col-6 text-center">
-                            <button class="btn btn-secondary">Reset</button>
+                            <button type="button" class="btn btn-secondary">Reset</button>
                         </div>
                         <div class="col-6 text-center">
-                            <button class="btn btn-success" (click)="addSaveUser()">Save</button>
+                            formValue => {{formValue.invalid}}
+                            <button type="button" class="btn btn-success" [disabled]="formValue.invalid" (click)="addSaveUser()">Save</button>
                         </div>
 
                     </div>
+                    </form>
             </div>
         </div>
 </div>
