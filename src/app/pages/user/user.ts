@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Master } from '../../services/master';
 
 @Component({
   selector: 'app-user',
@@ -10,6 +11,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class User implements OnInit {
   http = inject(HttpClient);
+  masterService = inject(Master);
   userObj:any = {
     "userId":0,
     "emailId":"",
@@ -22,9 +24,15 @@ export class User implements OnInit {
   constructor() { }
   ngOnInit(): void {
     this.getUsers();
+    debugger;
+    const sum = this.masterService.getSum(10,20);
+    console.log("Sum is "+sum);
   }
   getUsers() {
-    this.http.get("https://api.freeprojectapi.com/api/GoalTracker/getAllUsers").subscribe((res:any) => {
+    // this.http.get("https://api.freeprojectapi.com/api/GoalTracker/getAllUsers").subscribe((res:any) => {
+    //   this.usersList = res;
+    // })
+    this.masterService.getUsers().subscribe((res:any) => {
       this.usersList = res;
     })
   }

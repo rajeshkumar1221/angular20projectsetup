@@ -7,6 +7,7 @@ import { Component, computed, signal } from '@angular/core';
   styleUrl: './signal-ex.css',
 })
 export class SignalEx {
+  
   courseName = signal<string>('Angular');
   courseDuration = signal<string>('10 videos');
 
