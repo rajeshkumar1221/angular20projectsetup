@@ -6,6 +6,7 @@ import { SignalEx } from './pages/signal/signal-ex/signal-ex';
 import { AttDirective } from './pages/att-directive/att-directive';
 import { GetApi } from './pages/get-api/get-api';
 import { User } from './pages/user/user';
+import { PipeEx } from './pages/pipe-ex/pipe-ex';
 
 export const routes: Routes = [{
     path: 'admin',
@@ -31,4 +32,8 @@ export const routes: Routes = [{
 {
     path:'user',
     component:User
+},
+{
+    path:'pipeEx',
+    component:PipeEx
 }]
