@@ -8,6 +8,7 @@ import { GetApi } from './pages/get-api/get-api';
 import { User } from './pages/user/user';
 import { PipeEx } from './pages/pipe-ex/pipe-ex';
 import { Resourceapi } from './pages/resourceapi/resourceapi';
+import { Login } from './pages/login/login';
 
 export const routes: Routes = [{
     path: 'admin',
@@ -41,4 +42,8 @@ export const routes: Routes = [{
 {
     path: 'resourceapi',
     component:Resourceapi
+},
+{
+    path:'login',
+    component:Login
 }]
