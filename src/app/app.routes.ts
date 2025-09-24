@@ -7,6 +7,7 @@ import { AttDirective } from './pages/att-directive/att-directive';
 import { GetApi } from './pages/get-api/get-api';
 import { User } from './pages/user/user';
 import { PipeEx } from './pages/pipe-ex/pipe-ex';
+import { Resourceapi } from './pages/resourceapi/resourceapi';
 
 export const routes: Routes = [{
     path: 'admin',
@@ -36,4 +37,8 @@ export const routes: Routes = [{
 {
     path:'pipeEx',
     component:PipeEx
+},
+{
+    path: 'resourceapi',
+    component:Resourceapi
 }]
