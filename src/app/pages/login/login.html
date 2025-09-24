@@ -1,1 +1,16 @@
-<p>login works!</p>
+<div class="login-container">
+    <div class="login-card">
+        <h2>Login</h2>
+        <form>
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" class="form-control" id="username" name="username" [(ngModel)]="userObj.userName" placeholder="Enter username">
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="password" [(ngModel)]="userObj.password" placeholder="Enter password">
+            </div>
+            <button type="button" (click)="onLogin()" class="btn btn-primary w-100">Sign In</button>
+        </form>
+    </div>
+</div>
