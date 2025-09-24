@@ -19,6 +19,7 @@ router = inject(Router)
     debugger;
     if(this.userObj.userName == "rajeshkumar1221@gmail.com" && this.userObj.password == "admin123"){
       this.router.navigateByUrl('/admin');
+      localStorage.setItem("isLoggedIn","true");
     }else{
       alert("Login Failed. Wrong Credentials");
     }

@@ -14,4 +14,18 @@ import { ControlFlow } from "./pages/control-flow/control-flow";
 })
 export class App {
   protected readonly title = signal('angular20projectsetup');
+  isLoggedInUser: boolean = false;
+
+  constructor() {
+    const isLoggedIn = localStorage.getItem("isLoggedIn");
+    if (isLoggedIn && isLoggedIn === "true") {
+      this.isLoggedInUser = true;
+    } else {
+      this.isLoggedInUser = false;
+    }
+  }
+  onLogout() {
+    localStorage.removeItem("isLoggedIn");
+    this.isLoggedInUser = false;
+  }
 }
